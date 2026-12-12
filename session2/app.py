@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, redirect, render_template, request
 
 app = Flask(__name__)
 messages = []
@@ -21,9 +21,11 @@ def hello(name):
 
 @app.route("/sign", methods=["POST"])
 def sign():
-    name = request.form.get("name")
-    message = request.form.get("message")
-    return f"Got it! {name} says: {message}"
+    name = request.form.get("name", "").strip()
+    message = request.form.get("message", "").strip()
+    if name and message:
+        messages.append({"name": name, "message": message})
+    return redirect("/")
 
 
 if __name__ == "__main__":
